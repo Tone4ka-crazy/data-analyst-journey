@@ -49,7 +49,7 @@ built_in_avg = sum(prices) / len(prices)
 built_in_max = max(prices)
 built_in_min = min(prices)
 
-def fizzbuss(limit=30):
+def fizzbuzz(limit=30):
     for num in range(1, limit+1):
         if num % 3 == 0 and num % 5 == 0:
             print("FizzBuzz")
@@ -59,3 +59,11 @@ def fizzbuss(limit=30):
             print("Buzz")
         else:
             print(num)
+
+if __name__ == '__main__':
+    print(f'Total = {total(prices)}, built in total = {built_in_total}')
+    print(f'Average = {average(prices)}, built in average = {built_in_avg}')
+    print(f'Maximum = {maximum(prices)}, built in max = {built_in_max}')
+    print(f'Minimum = {minimum(prices)}, built in min = {built_in_min}')
+    print(f'Prices that above average price: {above_average(price)}')
+    fizzbuzz()
