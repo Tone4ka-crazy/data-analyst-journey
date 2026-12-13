@@ -18,6 +18,7 @@ def clean_sales(path, bad_rows_path="bad_rows.csv"):
             except (ValueError, TypeError):
                 count_bad += 1
                 writer.writerow(row)
+                continue
 
             order_id = row['order_id'].strip()
             if order_id in unique_id:
