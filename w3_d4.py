@@ -13,6 +13,8 @@ customers['email'] = customers['email'].str.strip().str.lower()
 customers[['username', 'domain']] = customers['email'].str.split("@", n=1, expand=True)
 customers_per_domain = customers['domain'].value_counts()
 
+customers['segment'] = customers['segment'].fillna('Unknown')
+
 digits = customers['phone'].str.replace(r"\D", "", regex=True)
 customers['phone'] = "+380" + digits.str[-9:].where(digits.str.len() >= 9)
 
